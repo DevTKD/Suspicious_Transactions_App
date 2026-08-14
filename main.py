@@ -17,8 +17,6 @@ num_of_transactions_reviewed = len(transactions)
 
 for transaction in transactions:
     amount = transaction.get("amount")
-    vendor = transaction.get("vendor")
-
     if amount is None:
         findings["missing_amount"].append(transaction)
 
@@ -31,9 +29,14 @@ num_of_missing_amount_findings = len(findings["missing_amount"])
 print("--- CASE #001 FINDINGS ---")
 print("-" *40)
 print(f"Transactions Reviewed: {num_of_transactions_reviewed}")
+
 print("-" *40)
 print(f'High Value Findings: {num_of_high_value_findings}')
-print(f"High Value : {findings["high_value"] }")
+for high_value in findings["high_value"]:
+    amount = high_value.get("amount")
+    print(f' - ID {high_value.get("transaction_id")} | {high_value.get("vendor")} | ${amount:,.2f}')
+
 print("-" *40)
 print(f'Missing Amount Findings: {num_of_missing_amount_findings}')
-print(f"Missing Amount: {findings["missing_amount"] }")
+for missing_value in findings["missing_amount"]:
+    print(f'- ID {missing_value.get("transaction_id")} | {missing_value.get("vendor")} | Amount Missing')

@@ -1,29 +1,23 @@
-# Suspicious Transaction Case #001
+# Suspicious Transactions - Case #001
 
-A small Python-based project designed to review a list of sample transactions and flag suspicious activity.
+A small Python script that reviews sample transactions and prints suspicious findings.
 
 ## Overview
 
-This project scans a sample transaction dataset and identifies:
+This script scans a sample transaction dataset and identifies:
 
-- high-value transactions above a defined threshold
+- high-value transactions above a threshold of `10000`
 - transactions with missing `amount` values
 
-It is a simple example of using Python dictionaries and conditional logic to review financial activity.
+It uses Python dictionaries, `get()`, and simple conditional logic to review the data.
 
-## Project Goal
+## Output
 
-The script helps answer questions like:
+The script prints:
 
-- Which transactions exceed the review threshold?
-- Which transactions are missing critical data?
-- How many suspicious findings were identified?
-
-Please note: This project is actively being developed and is updated frequently.
-
-## Files
-
-- `main.py` - contains the transaction review logic and output
+- total transactions reviewed
+- high-value findings formatted with commas and 2 decimal places
+- missing-amount findings
 
 ## Requirements
 
@@ -31,4 +25,8 @@ Please note: This project is actively being developed and is updated frequently.
 
 ## How to Run
 
-From the project directory, run: python main.py
+From the project directory, run:
+
+```bash
+python main.py
+```
